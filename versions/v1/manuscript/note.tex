@@ -1,0 +1,247 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A fidelity bound resolving the tester orthogonality problem of Sedlak, Reitzner, Chiribella and Ziman},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Quantum tester incompatibility; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rt}{R_{\mathrm t}}
+
+\title{A fidelity bound resolving the tester orthogonality\\ problem of Sedl\'ak, Reitzner, Chiribella and Ziman}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore; ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\maketitle
+
+\begin{abstract}
+We answer the open problem in \S V.C of Sedl\'ak, Reitzner, Chiribella
+and Ziman (arXiv:1511.00976v2, p.~10) by proving that positive fidelity
+between the normalization states keeps the robustness of two finite
+one-step testers strictly below one half.
+We align square roots of the states and construct a joint tester
+whose marginals dominate scaled copies of the original effects.
+The bound is unchanged by proportional splitting of outcomes.
+\end{abstract}
+
+\section{The orthogonality problem}
+Sedl\'ak, Reitzner, Chiribella and Ziman conclude \S V.C of
+\cite[p.~10 of the preprint]{src} with the question
+\lq\lq It is an open problem whether maximally incompatible testers must be
+orthogonal.'' The answer is yes for finite one-step testers. We quantify
+how far a pair with overlapping input states lies below the maximum.
+
+Let the input and output spaces be complex Hilbert spaces of dimensions
+$d_0,d_1\ge 1$, respectively, and write $L(X)=I_{d_1}\otimes X$. A tester
+$A=(A_j)_{j=1}^{p}$ consists of positive semidefinite operators on the
+output--input tensor product with $\sum_j A_j=L(\rho)$, where $\rho$ is a
+density matrix (positive semidefinite and of trace one). Let $B=(B_k)_{k=1}^q$
+be a second tester with state $\sigma$. Assume $p,q\ge 1$. We use $X\succeq Y$
+to mean that $X-Y$ is positive semidefinite.
+
+Compatibility means that the testers are the row and column marginals of a
+joint tester on pairs $(j,k)$. As in \cite[Definitions~8--9]{src}, $\rt(A,B)$ is
+the infimum of $\lambda\in[0,1]$ such that $(1-\lambda)A+\lambda E$ and
+$(1-\lambda)B+\lambda F$ are compatible for some noise testers $E,F$ with
+the respective outcome sets. The upper bound $1/2$ and its attainment
+for orthogonal states are known \cite[Propositions~10--12 and \S V.C]{src}.
+The lower bound from state incompatibility is exact for jointly diagonal
+testers \cite[Proposition~13]{src}. To exclude the endpoint for arbitrary
+noncommuting effects we need an upper bound.
+
+Write $\|X\|$ for the operator norm and $\|X\|_1=\tr\sqrt{X^*X}$.
+For each tester define its canonical effects and their total size by
+\[
+ P_j=L(\rho^{-1/2}) A_j L(\rho^{-1/2}),\qquad
+ m(A)=\sum_j\|P_j\|,
+\]
+using zero on the kernel in the inverse. These are the canonical
+measurement operators of \cite[Eq.~(8b)]{src}, extended by zero
+(see also \cite{cdp,ziman}). Indeed, $0\preceq A_j\preceq L(\rho)$
+forces $A_j$ to vanish on the kernel of $L(\rho)$. Thus
+$A_j=L(\sqrt\rho)P_j L(\sqrt\rho)$ and $\sum_j P_j$ is the projection
+onto the range of $L(\rho)$. Consequently $1\le m(A)\le p$.
+Define $m(B)$ analogously.
+
+\newpage
+\begin{theorem}\label{thm:main}
+Let $A=(A_j)_{j=1}^p$ and $B=(B_k)_{k=1}^q$ be one-step testers on the
+same nonzero finite input and output spaces, with normalization states
+$\rho,\sigma$ and $p,q\ge1$. Let $\rt$ denote robustness with separate
+noise testers, $f=\|\sqrt\rho\sqrt\sigma\|_1$ the root fidelity, and $n$
+the larger of the two sums of operator norms of canonical effects.
+Then
+\begin{equation}\label{eq:bound}
+  \rt(A,B)\le 1-\frac{1}{1+\sqrt{1-f^2/n}} .
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:equiv}
+  \rt(A,B)=\tfrac12\quad\Longleftrightarrow\quad \rho\sigma=0
+  \quad\Longleftrightarrow\quad A_jB_k=0\ \text{for all }j,k .
+\end{equation}
+\end{theorem}
+
+Replacing $n$ by $\max(p,q)$ gives a bound using only the outcome counts
+and fidelity. The finer parameter $n$ is unchanged if we split any effect
+into nonnegative multiples summing to that effect, since the canonical
+effects split in the same proportions and the norm is homogeneous.
+
+\section{A joint cover from aligned square roots}
+\paragraph{Normalizing a cover.}
+We use the one-step form of the
+covering program of Ragini and Sazim \cite[Appendix~A.2, Eqs.~(A22)--(A25)]{ragini}.
+Suppose $C=(C_{jk})$ consists of positive semidefinite entries such that
+$\sum_{jk}C_{jk}=L(H)$ for a Hermitian $H$, with $\sum_k C_{jk}\succeq A_j$
+and $\sum_j C_{jk}\succeq B_k$. Write $t=\tr H$. Because $d_1\ge 1$,
+$L$ reflects positivity (it is block diagonal with $d_1$ copies). The row
+and column slacks sum to $L(H-\rho)$ and $L(H-\sigma)$, so both input
+differences are positive and $t\ge 1$. If $t=1$, both differences have trace
+zero and vanish. Their positive slack entries then vanish, so $C$ itself is
+a joint tester. If $t>1$, define noise testers by
+\[
+ E_j=\frac{\sum_k C_{jk}-A_j}{t-1},\qquad
+ F_k=\frac{\sum_j C_{jk}-B_k}{t-1}.
+\]
+Their normalization states are $(H-\rho)/(t-1)$ and $(H-\sigma)/(t-1)$.
+The joint tester $C/t$ realizes both mixtures at $\lambda=1-1/t$. Thus a
+cover of trace $t$ gives $\rt(A,B)\le 1-1/t$, including $t=1$.
+
+\paragraph{Alignment.}
+Take a singular value decomposition $\sqrt\rho\sqrt\sigma=U D V^*$,
+with $U,V$ unitary. Put $x=\sqrt\rho$, $y=\sqrt\sigma VU^*$.
+Then $xx^*=\rho$, $yy^*=\sigma$, and
+$\tr(x^*y)=\tr D=f\in[0,1]$ by Hilbert--Schmidt Cauchy--Schwarz.
+Put $X=L(x)$ and $Y=L(y)$. Conjugate the canonical effects of $B$
+by $L(UV^*)$ to obtain $Q_k$. Thus
+\[
+ A_j=XP_jX^*,\quad B_k=YQ_kY^*,\quad
+ X\sum_j P_j=X,\quad Y\sum_k Q_k=Y.
+\]
+The last two identities hold because the sums are the support
+projections of $X^*X$ and $Y^*Y$.
+
+\paragraph{The array.}
+Discard zero effects, which can be restored as zero rows or columns.
+Write $\alpha_j=\|P_j\|/m(A)$ and $\beta_k=\|Q_k\|/m(B)$.
+Both families sum to one. For $0\le z<1/n$ set $a=(1-nz^2)^{-1}$ and
+\begin{equation}\label{eq:array}
+ C_{jk}=a\big[\beta_k A_j+\alpha_j B_k
+   -z(XP_jQ_kY^*+YQ_kP_jX^*)\big].
+\end{equation}
+For any vector $v$, put $u=P_j^{1/2}X^*v$ and $w=Q_k^{1/2}Y^*v$.
+The absolute value of the mixed term before multiplication by $a$ in
+the quadratic form is at most
+\[
+ 2z\|P_j^{1/2}Q_k^{1/2}\|\|u\|\|w\|
+ \le 2zn\sqrt{\alpha_j\beta_k}\|u\|\|w\|
+ \le\beta_k\|u\|^2+\alpha_j\|w\|^2 .
+\]
+This proves positivity of every entry.
+
+Summing over $k$ and using $1-1/a=nz^2$ gives
+\begin{align*}
+ a^{-1}\Big(\sum_k C_{jk}-A_j\Big)
+ &=\alpha_j YY^*-z(XP_jY^*+YP_jX^*)+nz^2 A_j\\
+ &=\alpha_j (Y-zXP_j/\alpha_j)(Y-zXP_j/\alpha_j)^*\\
+ &\quad+z^2 X(nP_j-P_j^2/\alpha_j)X^*\succeq0,
+\end{align*}
+since $P_j^2\preceq\|P_j\|P_j\preceq n\alpha_jP_j$.
+Exchanging $(X,P_j,\alpha_j)$ with $(Y,Q_k,\beta_k)$ gives the
+column inequality. This use of the same weights for entry positivity
+and marginal domination allows a single scalar factor $a$.
+
+\paragraph{Trace.}
+Summing \eqref{eq:array} over both indices gives $L(H)$ with
+\[
+ H=a(\rho+\sigma-z(xy^*+yx^*)),\qquad
+ t=\tr H=\frac{2(1-zf)}{1-nz^2}.
+\]
+Write $s=\sqrt{1-f^2/n}$. If $s>0$, choose $z=f/[n(1+s)]<1/n$.
+Then $zf=1-s$ and $nz^2=(1-s)/(1+s)$, giving $t=1+s$.
+If $s=0$, then $n=f=1$ and $t=2/(1+z)$ tends to one as
+$z$ increases to one. Taking the infimum in the cover bound proves
+\eqref{eq:bound} also in this case.
+
+\paragraph{Orthogonality and the matching lower bound.}
+For positive matrices $X,Y$, $\tr(XY)=\|X^{1/2}Y^{1/2}\|_{\mathrm{HS}}^2$,
+where $\|Z\|_{\mathrm{HS}}^2=\tr(Z^*Z)$. A zero trace forces
+$X^{1/2}Y^{1/2}=0$ and hence $XY=0$ by multiplying by the square roots.
+The converse follows by taking the trace. Thus $f=0$ exactly when
+$\rho\sigma=0$. For $f>0$, \eqref{eq:bound} is strictly below $1/2$.
+
+Now assume $\rho\sigma=0$ and let $P$ project onto the range of $\rho$.
+Then
+$I_{d_0}-P$ acts as identity on the range of $\sigma$. For any feasible
+$\lambda$ the common normalization state $\tau$ of the two noisy testers
+satisfies $\tau\succeq(1-\lambda)\rho$ and
+$\tau\succeq(1-\lambda)\sigma$ because the added states are positive.
+Tracing the first inequality against $P$ and the second against $I_{d_0}-P$
+gives $1=\tr\tau\ge 2(1-\lambda)$. Hence $\rt(A,B)\ge 1/2$ at
+orthogonality. Finally,
+$\sum_{j,k} A_jB_k=L(\rho\sigma)$. If every product is zero, injectivity
+of $L$ gives $\rho\sigma=0$. Conversely if $\rho\sigma=0$, all the nonnegative
+traces $\tr(A_jB_k)$ sum to zero, and the positive-matrix trace identity
+forces every $A_jB_k=0$. This proves \eqref{eq:equiv} and recovers the known
+sufficiency and orthogonality equivalence in \cite[\S V.C, Proposition~12]{src}.
+
+\paragraph{Formal coverage.}
+In the \href{https://github.com/the-omega-institute/trureturing/blob/ee3136ea14512eb56a1e169b81bde36d0604d782/D5/S3/Quantum/QuantumChannels/SedlakMaximalTesterOrthogonality.lean}{Lean source},
+\texttt{result} proves \eqref{eq:equiv} for all positive finite input, output,
+and outcome dimensions. The declaration
+\texttt{nonorthogonal\_upper\_bound} gives, for $\rho\sigma\ne0$,
+\[
+ \rt(A,B)\le 1-\frac{1}{2-\delta^2/(b^2d_0)},\qquad
+ \delta=\tr(\rho\sigma),\qquad b=\max(p,q).
+\]
+The proof uses \texttt{explicitJointCover} to construct an anticommutator cover.
+The lemma \texttt{compatibleAt\_of\_jointCover} converts cover trace to
+compatibility. The fidelity bound \eqref{eq:bound} and the aligned
+cover \eqref{eq:array} are proved above in writing.
+To compare the bounds, $f^2\ge\delta$ by comparing the squared sum
+and sum of squares of the singular values of $\sqrt\rho\sqrt\sigma$.
+For $bd_0\ge2$ we have
+\[
+ 1+\sqrt{1-f^2/n}\le 2-f^2/(2n)\le 2-\delta^2/(b^2d_0)
+\]
+since $n\le b$ and $0\le\delta\le1$. For $bd_0=1$ both bounds give zero.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{src} M.~Sedl\'ak, D.~Reitzner, G.~Chiribella, and M.~Ziman,
+\emph{Incompatible measurements on quantum causal networks},
+Phys. Rev. A \textbf{93}, 052323 (2016).
+\href{https://doi.org/10.1103/PhysRevA.93.052323}{doi:10.1103/PhysRevA.93.052323};
+\href{https://arxiv.org/abs/1511.00976v2}{arXiv:1511.00976v2}.
+\bibitem{ragini} N.~Sudarsanan Ragini and S.~Sazim,
+\emph{Higher-order incompatibility improves distinguishability of causal
+quantum networks}, New J. Phys. \textbf{26}, 123003 (2024).
+\href{https://doi.org/10.1088/1367-2630/ad93f6}{doi:10.1088/1367-2630/ad93f6}.
+\bibitem{cdp} G.~Chiribella, G.~M.~D'Ariano, and P.~Perinotti,
+\emph{Memory Effects in Quantum Channel Discrimination},
+Phys. Rev. Lett. \textbf{101}, 180501 (2008).
+\href{https://doi.org/10.1103/PhysRevLett.101.180501}{doi:10.1103/PhysRevLett.101.180501}.
+\bibitem{ziman} M.~Ziman, \emph{Process positive-operator-valued measure:
+A mathematical framework for the description of process tomography experiments},
+Phys. Rev. A \textbf{77}, 062112 (2008).
+\href{https://doi.org/10.1103/PhysRevA.77.062112}{doi:10.1103/PhysRevA.77.062112}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}
+

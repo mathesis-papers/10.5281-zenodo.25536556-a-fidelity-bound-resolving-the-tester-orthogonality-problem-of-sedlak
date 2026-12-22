@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "A fidelity bound resolving the tester orthogonality problem of Sedlák, Reitzner, Chiribella and Ziman"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-22"
+version: "1"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/sedlak-reitzner-chiribella-ziman-2016-maximal-tester-orthogonality?version=1"
+doi: "10.5281/zenodo.25536557"
+license: "CC-BY-4.0"

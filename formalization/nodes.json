@@ -1,0 +1,44 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:sedlak-reitzner-chiribella-ziman-2016-maximal-tester-orthogonality:1:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "ee3136ea14512eb56a1e169b81bde36d0604d782",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ee3136ea14512eb56a1e169b81bde36d0604d782/D5/S3/Quantum/QuantumChannels/SedlakMaximalTesterOrthogonality.lean"
+      },
+      "lineage": "collected:sedlak-reitzner-chiribella-ziman-2016-maximal-tester-orthogonality:s1",
+      "macros": {
+        "\\rt": "R_{\\mathrm t}",
+        "\\tr": "\\operatorname{tr}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "sedlak-reitzner-chiribella-ziman-2016-maximal-tester-orthogonality",
+      "scope": "in_scope",
+      "statement": "Let $A=(A_j)_{j=1}^p$ and $B=(B_k)_{k=1}^q$ be one-step testers on the\nsame nonzero finite input and output spaces, with normalization states\n$\\rho,\\sigma$ and $p,q\\ge1$. Let $\\rt$ denote robustness with separate\nnoise testers, $f=\\|\\sqrt\\rho\\sqrt\\sigma\\|_1$ the root fidelity, and $n$\nthe larger of the two sums of operator norms of canonical effects.\nThen\n\\begin{equation}\n  \\rt(A,B)\\le 1-\\frac{1}{1+\\sqrt{1-f^2/n}} .\n\\end{equation}\nMoreover,\n\\begin{equation}\n  \\rt(A,B)=\\tfrac12\\quad\\Longleftrightarrow\\quad \\rho\\sigma=0\n  \\quad\\Longleftrightarrow\\quad A_jB_k=0\\ \\text{for all }j,k .\n\\end{equation}",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A fidelity bound resolving the tester orthogonality problem of Sedlák, Reitzner, Chiribella and Ziman",
+      "toolchain": null,
+      "version": 1,
+      "work": "sedlak-reitzner-chiribella-ziman-2016-maximal-tester-orthogonality"
+    }
+  ]
+}
